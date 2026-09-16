@@ -54,12 +54,13 @@ passes in a pristine source tree.
    python -m sphinx -W -b html docs docs/_build/html
    ```
 
-5. Ensure the three example scripts run from the source tree:
+5. Ensure all four example scripts run from the source tree:
 
    ```bash
    PYTHONPATH=. python examples/frontmatter.py
    PYTHONPATH=. python examples/refs.py
    PYTHONPATH=. python examples/storage.py
+   PYTHONPATH=. python examples/uuid_ids.py
    ```
 
 ## Building
@@ -75,10 +76,11 @@ is provided explicitly. Use a placeholder for repeatable local runs:
 SETUPTOOLS_SCM_PRETEND_VERSION=X.Y.Z python -m build
 ```
 
-For the `0.6.0` release build, use `0.6.0`:
+Builds from a non-git source archive are supported when the intended version
+is provided explicitly. Use a placeholder for repeatable local runs:
 
 ```bash
-SETUPTOOLS_SCM_PRETEND_VERSION=0.6.0 python -m build
+SETUPTOOLS_SCM_PRETEND_VERSION=X.Y.Z python -m build
 ```
 
 This produces `dist/ledgercore-<version>.tar.gz` and
@@ -107,7 +109,7 @@ python -m venv "$smoke_dir"
 "$smoke_dir/bin/python" scripts/smoke_wheel.py
 ```
 
-The script must print `ledgercore 0.6.0 smoke test passed` and exit 0. The
+The script must print `ledgercore <version> smoke test passed` and exit 0. The
 source-tree smoke test (`tests/test_smoke_wheel_source.py`) covers the same
 `main()` function and must also pass in CI.
 
@@ -147,8 +149,8 @@ python -m twine upload dist/*
 
 ## Version policy
 
-`ledgercore` is pre-1.0. Patch releases preserve the current minor API where
-practical. Minor releases may intentionally evolve public APIs before 1.0,
-with changelog and migration guidance. The 0.6.0 release adds the schema-3
-storage migration safeguards and validation improvements documented in the
-changelog.
+`ledgercore` is pre-1.0. Patch releases preserve the current minor API and may
+add backward-compatible APIs and fixes. Minor releases may intentionally evolve
+existing public APIs before 1.0; such changes require changelog and migration
+guidance. The 0.6.0 release adds the schema-3 storage migration safeguards and
+validation improvements documented in the changelog.

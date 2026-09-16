@@ -488,10 +488,11 @@ SETUPTOOLS_SCM_PRETEND_VERSION=X.Y.Z python -m build
 
 ## Stability
 
-`ledgercore` is pre-1.0. Patch releases preserve the current minor API where
-practical. Minor releases may intentionally evolve public APIs before 1.0,
-with changelog and migration guidance. The 0.5.0 release adds schema-3
-storage simplification while retaining schema-2 compatibility for migration.
+`ledgercore` is pre-1.0. Patch releases preserve the current minor API and may
+add backward-compatible APIs and fixes. Minor releases may intentionally evolve
+existing public APIs before 1.0; such changes require changelog and migration
+guidance. The 0.5.0 release adds schema-3 storage simplification while retaining
+schema-2 compatibility for migration.
 
 ## License
 

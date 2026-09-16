@@ -623,3 +623,27 @@ def test_new_migration_id_is_uuid7(tmp_path: Path) -> None:
     generated = uuid.UUID(hex=plan.migration_id)
     assert generated.version == 7
     assert len(plan.migration_id) == 32
+
+
+def test_historical_uuid4_migration_id_remains_valid(tmp_path: Path) -> None:
+    """Historical UUID4 migration IDs remain readable."""
+    journal_path = tmp_path / "historical-uuid4.toml"
+    journal_path.write_text(
+        "schema_version = 2\n"
+        'migration_id = "550e8400e29b41d4a716446655440000"\n'
+        f'project_uuid = "{UUID}"\n'
+        'phase = "complete"\n'
+        'mode = "copy"\n'
+        'verify = "sha256"\n'
+        'project_root = "/tmp/project"\n'
+        "items_completed = 0\n"
+        "source_removed = false\n"
+        "\n"
+        "[items]\n",
+        encoding="utf-8",
+    )
+
+    journal = inspect_storage_migration(journal_path)
+    assert journal.migration_id == "550e8400e29b41d4a716446655440000"
+    assert journal.phase == "complete"
+    assert recover_storage_migration(journal_path).phase == "complete"

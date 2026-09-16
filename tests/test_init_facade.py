@@ -95,3 +95,17 @@ def test_root_exports_uuid7_identity_facade() -> None:
     ref = parse_uuid_resource_ref(f"tl:{identifier}")
     assert isinstance(ref, LedgerUuidResourceRef)
     assert ref.global_ref == f"tl:{identifier}"
+
+
+def test_root_facade_preserves_high_use_symbols() -> None:
+    for name in (
+        "LedgerIdFormat",
+        "NumericIdFormat",
+        "LedgerResourceRef",
+        "parse_resource_ref",
+        "resolve_ledger_layout",
+        "plan_storage_migration",
+        "execute_storage_migration",
+    ):
+        assert hasattr(ledgercore, name), f"missing package-root symbol: {name}"
+        assert name in ledgercore.__all__
