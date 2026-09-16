@@ -11,116 +11,119 @@ git_head_sha: 339d96e3e239caedc198f02fb01c7f2e1dc107ad
 git_range: 16b2a3cc86b8b5b44e39bb1fd11ed524314c08d9..339d96e3e239caedc198f02fb01c7f2e1dc107ad
 commit_count: 3
 rows:
-- sha: 83c93bb3c07c392e20a90369d9dd332f3708198b
-  source_ref: git:83c93bb3c07c392e20a90369d9dd332f3708198b
-  short_sha: 83c93bb
-  changed_paths:
-  - .gitignore
-  - docs/changelog.md
-  - ledgercore/migration.py
-  - tests/test_migration.py
-  stats:
-    files_changed: 0
-    insertions: 52
-    deletions: 13
-  inspected: true
-  inspected_paths:
-  - .gitignore
-  - ledgercore/migration.py
-  - tests/test_migration.py
-  observed_behavior: MigrationLock uses private 0600 POSIX permissions, replaces stale
-    diagnostics only after acquiring the lock, and closes the descriptor when non-blocking
-    acquisition fails.
-  public_impact: public
-  decision: accepted
-  stale: false
-  evidence_subject: 'feat: fix write lock'
-  target_entry_id: entry-0002
-  notes: Behavioral bug fix with focused regression coverage.
-- sha: 99cb9445acd6c0f8b9c1f230b88eeda87504c6c9
-  source_ref: git:99cb9445acd6c0f8b9c1f230b88eeda87504c6c9
-  short_sha: 99cb944
-  changed_paths:
-  - .ledger/releaseledger/data/ledgers/main/events/events.jsonl
-  - .ledger/releaseledger/data/ledgers/main/releases/0.7.0/entries/entry-0001.md
-  - .ledger/releaseledger/data/ledgers/main/releases/0.7.0/release.md
-  - .ruff.toml
-  - ARCHITECTURE.md
-  - README.md
-  - docs/api.md
-  - docs/changelog.md
-  - docs/references.md
-  - examples/uuid_ids.py
-  - ledgercore/__init__.py
-  - ledgercore/ids.py
-  - ledgercore/migration.py
-  - ledgercore/refs.py
-  - ledgercore/uuids.py
-  - pyproject.toml
-  - scripts/smoke_wheel.py
-  - tests/test_ids.py
-  - tests/test_init_facade.py
-  - tests/test_migration.py
-  - tests/test_refs.py
-  - tests/test_uuids.py
-  stats:
-    files_changed: 0
-    insertions: 725
-    deletions: 106
-  inspected: true
-  inspected_paths:
-  - ledgercore/uuids.py
-  - ledgercore/ids.py
-  - ledgercore/refs.py
-  - ledgercore/__init__.py
-  - ledgercore/migration.py
-  - pyproject.toml
-  - tests/test_uuids.py
-  - tests/test_ids.py
-  - tests/test_refs.py
-  - tests/test_init_facade.py
-  - tests/test_migration.py
-  - examples/uuid_ids.py
-  - scripts/smoke_wheel.py
-  - README.md
-  - docs/api.md
-  - docs/references.md
-  - ARCHITECTURE.md
-  observed_behavior: Adds UUIDv7 generation, parsing, prefixed IDs, UUID resource
-    references, package-root exports, migration-plan UUIDv7 IDs, dependency metadata,
-    documentation, examples, and focused tests while retaining numeric APIs.
-  public_impact: public
-  decision: accepted
-  stale: false
-  evidence_subject: 'feat: add support for uuid v7'
-  target_entry_id: entry-0001
-  notes: Additive UUIDv7 capability; existing numeric IDs and references remain separate.
-- sha: 339d96e3e239caedc198f02fb01c7f2e1dc107ad
-  source_ref: git:339d96e3e239caedc198f02fb01c7f2e1dc107ad
-  short_sha: 339d96e
-  changed_paths:
-  - .ledger/releaseledger/data/ledgers/main/releases/0.7.0/entries/entry-0001.md
-  - ARCHITECTURE.md
-  - README.md
-  - docs/api.md
-  - docs/changelog.md
-  - docs/references.md
-  stats:
-    files_changed: 0
-    insertions: 27
-    deletions: 24
-  inspected: true
-  inspected_paths:
-  - ARCHITECTURE.md
-  - README.md
-  - docs/api.md
-  - docs/references.md
-  - docs/changelog.md
-  observed_behavior: Applies formatting and generated-document cleanup to the UUIDv7
-    documentation and changelog without changing runtime behavior.
-  public_impact: docs
-  decision: accepted
-  stale: false
-  evidence_subject: 'chore: pre-commit'
-  target_entry_id: entry-0001
-  notes: Documentation-only follow-up to the UUIDv7 addition.
+  - sha: 83c93bb3c07c392e20a90369d9dd332f3708198b
+    source_ref: git:83c93bb3c07c392e20a90369d9dd332f3708198b
+    short_sha: 83c93bb
+    changed_paths:
+      - .gitignore
+      - docs/changelog.md
+      - ledgercore/migration.py
+      - tests/test_migration.py
+    stats:
+      files_changed: 0
+      insertions: 52
+      deletions: 13
+    inspected: true
+    inspected_paths:
+      - .gitignore
+      - ledgercore/migration.py
+      - tests/test_migration.py
+    observed_behavior:
+      MigrationLock uses private 0600 POSIX permissions, replaces stale
+      diagnostics only after acquiring the lock, and closes the descriptor when non-blocking
+      acquisition fails.
+    public_impact: public
+    decision: accepted
+    stale: false
+    evidence_subject: "feat: fix write lock"
+    target_entry_id: entry-0002
+    notes: Behavioral bug fix with focused regression coverage.
+  - sha: 99cb9445acd6c0f8b9c1f230b88eeda87504c6c9
+    source_ref: git:99cb9445acd6c0f8b9c1f230b88eeda87504c6c9
+    short_sha: 99cb944
+    changed_paths:
+      - .ledger/releaseledger/data/ledgers/main/events/events.jsonl
+      - .ledger/releaseledger/data/ledgers/main/releases/0.7.0/entries/entry-0001.md
+      - .ledger/releaseledger/data/ledgers/main/releases/0.7.0/release.md
+      - .ruff.toml
+      - ARCHITECTURE.md
+      - README.md
+      - docs/api.md
+      - docs/changelog.md
+      - docs/references.md
+      - examples/uuid_ids.py
+      - ledgercore/__init__.py
+      - ledgercore/ids.py
+      - ledgercore/migration.py
+      - ledgercore/refs.py
+      - ledgercore/uuids.py
+      - pyproject.toml
+      - scripts/smoke_wheel.py
+      - tests/test_ids.py
+      - tests/test_init_facade.py
+      - tests/test_migration.py
+      - tests/test_refs.py
+      - tests/test_uuids.py
+    stats:
+      files_changed: 0
+      insertions: 725
+      deletions: 106
+    inspected: true
+    inspected_paths:
+      - ledgercore/uuids.py
+      - ledgercore/ids.py
+      - ledgercore/refs.py
+      - ledgercore/__init__.py
+      - ledgercore/migration.py
+      - pyproject.toml
+      - tests/test_uuids.py
+      - tests/test_ids.py
+      - tests/test_refs.py
+      - tests/test_init_facade.py
+      - tests/test_migration.py
+      - examples/uuid_ids.py
+      - scripts/smoke_wheel.py
+      - README.md
+      - docs/api.md
+      - docs/references.md
+      - ARCHITECTURE.md
+    observed_behavior:
+      Adds UUIDv7 generation, parsing, prefixed IDs, UUID resource
+      references, package-root exports, migration-plan UUIDv7 IDs, dependency metadata,
+      documentation, examples, and focused tests while retaining numeric APIs.
+    public_impact: public
+    decision: accepted
+    stale: false
+    evidence_subject: "feat: add support for uuid v7"
+    target_entry_id: entry-0001
+    notes: Additive UUIDv7 capability; existing numeric IDs and references remain separate.
+  - sha: 339d96e3e239caedc198f02fb01c7f2e1dc107ad
+    source_ref: git:339d96e3e239caedc198f02fb01c7f2e1dc107ad
+    short_sha: 339d96e
+    changed_paths:
+      - .ledger/releaseledger/data/ledgers/main/releases/0.7.0/entries/entry-0001.md
+      - ARCHITECTURE.md
+      - README.md
+      - docs/api.md
+      - docs/changelog.md
+      - docs/references.md
+    stats:
+      files_changed: 0
+      insertions: 27
+      deletions: 24
+    inspected: true
+    inspected_paths:
+      - ARCHITECTURE.md
+      - README.md
+      - docs/api.md
+      - docs/references.md
+      - docs/changelog.md
+    observed_behavior:
+      Applies formatting and generated-document cleanup to the UUIDv7
+      documentation and changelog without changing runtime behavior.
+    public_impact: docs
+    decision: accepted
+    stale: false
+    evidence_subject: "chore: pre-commit"
+    target_entry_id: entry-0001
+    notes: Documentation-only follow-up to the UUIDv7 addition.
