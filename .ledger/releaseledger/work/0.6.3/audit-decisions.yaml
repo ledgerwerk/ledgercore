@@ -1,0 +1,26 @@
+rows:
+  - sha: 89a49bf07b620254b74da3797e49d71342ab8e7a
+    inspected: true
+    inspected_paths:
+      - pyproject.toml
+      - ledgercore/cli/inventory.py
+      - ledgercore/migration.py
+      - ledgercore/storage_binding.py
+      - ledgercore/tomlio.py
+      - ledgercore/layout.py
+      - tests/test_migration_recovery.py
+      - tests/test_layout.py
+      - tests/test_migration.py
+      - tests/test_migration_fingerprints.py
+      - tests/test_migration_recovery.py
+      - tests/test_smoke_wheel_source.py
+      - tests/test_storage_binding.py
+      - tests/test_time.py
+      - tests/test_tomlio.py
+    observed_behavior: Python 3.11 is required; migration rollback handles configuration switch intent and refuses invalid destinations; command aliases cannot shadow canonical paths; storage and TOML error handling is narrowed.
+    public_impact: public
+    decision: accepted
+    target_entry_key: null
+    target_entry_id: null
+    notes: ""
+    stale: false
