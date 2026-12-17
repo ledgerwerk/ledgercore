@@ -25,8 +25,7 @@ from ledgercore import (
     LedgerUuidResourceRef,
     Uuid7IdFormat,
     __version__,
-    locate_ledger_project,
-    parse_ledger_project_manifest,
+    load_ledger_project,
     resolve_ledger_layout,
     uuid7,
 )
@@ -90,28 +89,26 @@ def main() -> int:
         manifest_dir = project_root / ".ledger"
         manifest_dir.mkdir(parents=True)
         (manifest_dir / "ledger.toml").write_text(
-            "schema_version = 2\n", encoding="utf-8"
+            """schema_version = 3
+
+[project]
+uuid = "081c7c05-2d10-42b7-9b37-3d814c2f400a"
+name = "ledgercore-smoke"
+
+[ledgers.taskledger.mounts.data]
+storage = "project"
+
+[ledgers.taskledger.mounts.indexes]
+storage = "cache"
+""",
+            encoding="utf-8",
         )
-        locator = locate_ledger_project(project_root)
-        assert locator is not None
-        manifest = parse_ledger_project_manifest(
-            {
-                "schema_version": 2,
-                "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
-                "ledgers": {
-                    "taskledger": {
-                        "config": {"location": "project", "path": "task/config.toml"},
-                        "mounts": {
-                            "data": {"storage": "workspace", "path": "task/data"}
-                        },
-                    }
-                },
-            }
-        )
+        project = load_ledger_project(project_root)
         layout = resolve_ledger_layout(
-            locator,
-            manifest,
+            project.locator,
+            project.manifest,
             "taskledger",
+            local_overrides=project.local_overrides,
             platform_roots=PlatformRoots(
                 user_data=Path(d) / "platform-data",
                 user_cache=Path(d) / "platform-cache",
@@ -119,9 +116,15 @@ def main() -> int:
         )
         assert (
             layout.tool_config_path
-            == (project_root / ".ledger" / "task" / "config.toml").resolve()
+            == (project_root / ".ledger" / "taskledger" / "config.toml").resolve()
         )
-        assert "checkouts" in layout.mounts["data"].path.parts
+        assert (
+            layout.mounts["data"].path
+            == (project_root / ".ledger" / "taskledger" / "data").resolve()
+        )
+        assert layout.mounts["indexes"].path.is_relative_to(
+            (Path(d) / "platform-cache").resolve()
+        )
 
     assert utc_now_iso().endswith("Z")
 

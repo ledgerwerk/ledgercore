@@ -768,3 +768,22 @@ class TestExistingBehaviorPreserved:
         assert item.expected_before == DestinationPrecondition(state="absent")
         assert item.expected_source_fingerprint is None
         assert item.destination_kind is None
+
+
+def test_migration_public_facades_reexport_fingerprinting_api() -> None:
+    import ledgercore
+    import ledgercore.migration as migration
+    import ledgercore.migration_fingerprint as fingerprinting
+
+    assert migration.StorageFingerprint is fingerprinting.StorageFingerprint
+    assert migration.StorageFingerprintEntry is fingerprinting.StorageFingerprintEntry
+    assert (
+        migration.fingerprint_storage_directory
+        is fingerprinting.fingerprint_storage_directory
+    )
+    assert migration.fingerprint_storage_file is fingerprinting.fingerprint_storage_file
+    assert ledgercore.StorageFingerprint is migration.StorageFingerprint
+    assert (
+        ledgercore.fingerprint_storage_directory
+        is migration.fingerprint_storage_directory
+    )

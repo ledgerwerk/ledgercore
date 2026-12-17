@@ -46,7 +46,7 @@ def test_smoke_wheel_script_uses_layout_facade() -> None:
     ), "scripts/smoke_wheel.py must not import PlatformRoots from the package root"
 
 
-@pytest.mark.parametrize("missing", ["__version__", "locate_ledger_project"])
+@pytest.mark.parametrize("missing", ["__version__", "load_ledger_project"])
 def test_smoke_wheel_script_retains_root_facade(missing: str) -> None:
     source = SCRIPT_PATH.read_text(encoding="utf-8")
     assert missing in source, (

@@ -127,9 +127,9 @@ Numeric and UUIDv7 ID formatting, parsing, generation, and slug helpers.
 
 ## `ledgercore.uuids`
 
-UUIDv7 generation, validation, and timestamp extraction backed by `uuid6` for
-Python 3.10 through 3.13. Generation is serialized for concurrent callers in one
-process; UUIDv7 values are not globally causal or monotonic across machines.
+UUIDv7 generation, validation, and timestamp extraction are backed by `uuid6`.
+Generation is serialized with a process-local lock for thread safety; values are not
+globally causal or monotonic across machines.
 
 | Symbol                      | Description                                      |
 | --------------------------- | ------------------------------------------------ |
@@ -247,7 +247,13 @@ responses using the `ledgerwerk.cli.v1` JSON envelope.
 
 ## `ledgercore.layout` compatibility facade
 
-`parse_ledger_project_manifest` dispatches schema 2 and schema 3 mappings. The schema-2 layout dataclasses and provider vocabulary remain compatibility inputs and emit deprecation warnings. Schema-3 resolution is side-effect free and returns deterministic config and mount paths.
+`parse_ledger_project_manifest` dispatches schema 2 and schema 3 mappings. The
+schema-2 layout dataclasses and provider vocabulary remain compatibility inputs
+and emit deprecation warnings. Schema-2 manifest/layout compatibility is
+retained through 0.6.x and is planned for removal in 0.7.0. This does not affect
+the schema-1/schema-2 migration-journal readers, which remain available for
+historical migration records. Schema-3 resolution is side-effect free and
+returns deterministic config and mount paths.
 
 ## `ledgercore.path_text`
 

@@ -427,10 +427,28 @@ def test_failure_journal(tmp_path: Path) -> None:
     assert (source / "testfile.txt").exists()
 
 
-def test_invalid_journal_data_rejection(tmp_path: Path) -> None:
+def test_invalid_journal_data_rejection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Invalid journal data is rejected with STORAGE_MIGRATION_JOURNAL_INVALID."""
     journal_dir = tmp_path / "journals"
     journal_dir.mkdir()
+
+    malformed = journal_dir / "malformed.toml"
+    malformed.write_text("schema_version = [", encoding="utf-8")
+    with pytest.raises(StorageMigrationError) as exc_info:
+        inspect_storage_migration(malformed)
+    assert exc_info.value.code == "STORAGE_MIGRATION_JOURNAL_INVALID"
+
+    import ledgercore.migration as migration
+
+    def fail_parse(_: str) -> object:
+        raise RuntimeError("unexpected parser failure")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(migration, "parse", fail_parse)
+        with pytest.raises(RuntimeError, match="unexpected parser failure"):
+            inspect_storage_migration(malformed)
 
     # Unsupported schema
     p = journal_dir / "bad_schema.toml"

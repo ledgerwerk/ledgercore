@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling<1.28", "hatch-vcs"]
+requires = ["hatchling>=1.26", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
@@ -7,7 +7,7 @@ name = "ledgercore"
 dynamic = ["version"]
 description = "Generic ledger and storage primitives for Python projects"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [
@@ -19,7 +19,6 @@ classifiers = [
   "Intended Audience :: Developers",
   "License :: OSI Approved :: Apache Software License",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -36,7 +35,7 @@ dependencies = [
 Homepage = "https://github.com/ledgerwerk/ledgercore"
 Repository = "https://github.com/ledgerwerk/ledgercore"
 Issues = "https://github.com/ledgerwerk/ledgerwerk/issues"
-Changelog = "https://github.com/ledgerwerk/ledgercore/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/ledgerwerk/ledgercore/blob/main/docs/changelog.md"
 
 [project.optional-dependencies]
 dev = [
@@ -62,9 +61,32 @@ source = "vcs"
 [tool.hatch.build.hooks.vcs]
 version-file = "ledgercore/_version.py"
 
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.wheel]
+core-metadata-version = "2.4"
+
 [tool.ruff]
-target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E401", "E7", "E9", "F"]
+extend-select = ["B", "C90", "E501", "I", "UP"]
+exclude = ["setup/*", "notebooks/*", "01_todo.md"]
+
+[tool.ruff.format]
+exclude = ["setup/*", "notebooks/*", "01_todo.md"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401", "I001"]
+"__manifest__.py" = ["B018"]
+
+[tool.ruff.lint.isort]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 20
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 strict = true

@@ -19,6 +19,3 @@ storage = "cache"
 
 [ledgers.archledger.mounts.data]
 storage = "project"
-
-[ledgers.archledger.mounts.indexes]
-storage = "cache"

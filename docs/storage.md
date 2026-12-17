@@ -239,8 +239,22 @@ activation, rollback, configuration switching, or journal logic.
 
 ## Compatibility
 
-The old `ledgercore.layout` parser and resolver remain available for schema-2
-callers during the 0.5.x compatibility window. They emit `DeprecationWarning`.
+Schema-2 project manifests and legacy `ledgercore.layout` inputs remain
+supported through the 0.6.x release line. The compatibility parser and resolver
+emit `DeprecationWarning`; new configuration should use schema 3.
+
+Removal of schema-2 manifest/layout compatibility is planned for 0.7.0. Before
+upgrading to 0.7.0, convert schema-2 manifests using the supported migration
+workflow. `plan_schema_v2_to_v3` provides conservative planning for simple
+layouts; schema-2 provider, namespace, custom-path, or scope combinations that
+cannot be mapped safely require an operator decision. Verify the resulting
+schema-3 manifest before upgrading.
+
+This release boundary applies only to configuration and layout compatibility.
+Readers for schema-1 and schema-2 migration journals remain available after
+0.7.0 for historical inspection and recovery evidence. New migrations continue
+to write schema-3 journals.
+
 The old `workspace`, `repository`, `sibling-ledger`, provider, namespace, and
 scope vocabulary is compatibility input only and is not part of normal schema-3
 configuration.

@@ -1,0 +1,498 @@
+{
+  "directories": {
+    ".": {
+      "file_count": 119,
+      "sha256": "73d114ff0829fb1f3c14a0759c719488de01644f2f6e9eee0d888d06f85c1b19"
+    },
+    ".github": {
+      "file_count": 4,
+      "sha256": "3073a63c4aa8a090b8f4e0dcc6dadcc637443cf47ef19c860f85a76642b6fb75"
+    },
+    ".github/workflows": {
+      "file_count": 4,
+      "sha256": "f2a9478ee76b0c78f4997b20d50c2f5b864ab9295c076298ae6721138205fd2e"
+    },
+    ".ledgermigrate": {
+      "file_count": 34,
+      "sha256": "d78df326a208c6b299ca56b8956e67ee95a6999634bd097cf978c9d2b5e9902d"
+    },
+    ".ledgermigrate/backups": {
+      "file_count": 32,
+      "sha256": "8e65bf53d29484f6c7d84d196c7909185d06a903ffcb09028545edbdb60504ab"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6": {
+      "file_count": 32,
+      "sha256": "0a0f256a3c698d131f004a4e8ad132c1da27251be3ff290da81b88dc1bef73ea"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger": {
+      "file_count": 32,
+      "sha256": "361dc555bec1aab1e72e2681277ec55ef48149508001f88c861b2b01b038efeb"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch": {
+      "file_count": 16,
+      "sha256": "11542cc9492d0c931565140b6ada4becaff65b0975abb2feea9a2b2d3f8277ac"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger": {
+      "file_count": 15,
+      "sha256": "1d735469f0f37d246a45a8d2beb763af318fcfe4a2f5abc5a86352494980943a"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles": {
+      "file_count": 12,
+      "sha256": "f79962e621d4d1ff937d6a737fb69c0ac20fa786a8a4fc5d9eb14aaf01cf5bf0"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42": {
+      "file_count": 12,
+      "sha256": "35f96eedf03019328836a94a0bf09857540e4160fe4286bc6e882a6713380b87"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections": {
+      "file_count": 12,
+      "sha256": "99c9eafab1be28b70682296604694d23ed8aeb3f3fc5586b93fe95f694272163"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger": {
+      "file_count": 16,
+      "sha256": "f0bf9f3608039157dfac80309b181e359daae30d77666eb6de9fb59c4fce8b87"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data": {
+      "file_count": 14,
+      "sha256": "5b6b67b54e9eb8d5c96950a9b704a4bc04a3112edd54dbe6768584bc1ced9b82"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles": {
+      "file_count": 12,
+      "sha256": "a63c6ace268a889424f10806a3b55967b22f3af20447b5fa6aefe87a5660cf53"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42": {
+      "file_count": 12,
+      "sha256": "f23a5c5f0ff1e761c48baa09f371f566774b200990f8c38351685630bf7fd203"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections": {
+      "file_count": 12,
+      "sha256": "695ed218c988e17eeb6b155c06e400e7a46e0f31c5de5a9a9528a5a1949bb0a9"
+    },
+    ".ledgermigrate/providers": {
+      "file_count": 1,
+      "sha256": "f9ba3a3c0a945f7d2bc74138f8c7bbb296f9bac597c87cd42babd17dbfd67788"
+    },
+    ".ledgermigrate/providers/archledger": {
+      "file_count": 1,
+      "sha256": "74967ffba6bd0a98fcfee7153a20eb125144843619b007da28cbe17e36ebb4f6"
+    },
+    ".ledgermigrate/receipts": {
+      "file_count": 1,
+      "sha256": "c892508e163627ea89a8d59b060ee0739680966bba99cc3f4a1b9de3939ab7aa"
+    },
+    "docs": {
+      "file_count": 7,
+      "sha256": "311c0c506cc6c00472adf0ac600da67d68ccd6a7fece03da4ff78bc3086848d2"
+    },
+    "examples": {
+      "file_count": 4,
+      "sha256": "e96c65a47c7422cb667dd2a344eb71be89def0c1ce5d653f9fb364f8c7bbd4b1"
+    },
+    "ledgercore": {
+      "file_count": 31,
+      "sha256": "18b2a5e57a076d2aee63a6fab346f49a554ed5098464be54edeb31dd3fe0f84d"
+    },
+    "ledgercore/cli": {
+      "file_count": 8,
+      "sha256": "2a80bf8685dfc458aea36cfcae04487ada30aa88a95f0541e8b9ff60f69425a2"
+    },
+    "scripts": {
+      "file_count": 1,
+      "sha256": "7da1b93da335bdd52499555594e69415e32717bb7a7e2fc78a4e5ea2a879c1b0"
+    },
+    "tests": {
+      "file_count": 29,
+      "sha256": "9bfc9a251b1845d09ff4c102da9131c5e2dd07b2998f7d36f1c2a0a18d0021dc"
+    }
+  },
+  "files": {
+    ".codecrate.toml": {
+      "sha256": "417b345ac43cb78730a6e54506c44fdff745429248dbc69de40720e7b5be34cf"
+    },
+    ".github/workflows/codecov.yml": {
+      "sha256": "a560585449ca5bcd8905d20b31e3125d6281caaeb3610d0efef155c34167228d"
+    },
+    ".github/workflows/pre-commit.yml": {
+      "sha256": "fe0febe2edd6450905377766329a047245c432bdff35377f5c9ad3ba38007557"
+    },
+    ".github/workflows/python-publish.yml": {
+      "sha256": "2a9e59c962656ff18116500344a5d783d258c66abe899fe528726736076320ac"
+    },
+    ".github/workflows/tests.yml": {
+      "sha256": "bba58c4d4da16ef18fc52340bbc4b5282fdb13953fdaf72b73b263787ee07196"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger.toml": {
+      "sha256": "1f9aa6131dd7b3980b96f5fd2869d4efa7bd15daa1b4ed717fde00f133a52931"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/document-state.json": {
+      "sha256": "2be6406071fcae86a00cd6e1f4dc9aad11fbd263aa327d7ec29a465b8a17fdf0"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections/content-0001.md": {
+      "sha256": "807bf2d7d5ceb20313b8d37b2a12485b21a96ad7ec6d70d990714547bf8177c6"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections/content-0002.md": {
+      "sha256": "f6db168328938a6848a6dc71b9f5fccbd1c550416daefaccaa8cab3cce62c6bb"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections/content-0003.md": {
+      "sha256": "adb8e9db0586eae0d579074d2b9df1c4d31254a69955594c435dea54c30991f0"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections/content-0004.md": {
+      "sha256": "d014dbb9440be281e35d9d5a9e7754b72688ba09062a1864a24c816b3563469c"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections/content-0005.md": {
+      "sha256": "fe103489cd1f9aa67264c8cda79879d30e4eba2e127312d3c237a86b15b25ebf"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections/content-0006.md": {
+      "sha256": "d27dc2d71704b3b8c091bd71fc862a478ac5dac911d6ae023d1cf11db34f6a64"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections/content-0007.md": {
+      "sha256": "c0c91f8bfefb317040ef527e34cb2c24e76f5132bf4029acf646d954965829e3"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections/content-0008.md": {
+      "sha256": "7b57e125195f77b33941afa39ded30d521bc05f2ef40961ed4a5a1a3cd9efa4a"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections/content-0009.md": {
+      "sha256": "1267a6f9e91fd2f5a6ad2023d5842c2f9f4d369e102a97ab4dafdc017d0fd286"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections/content-0010.md": {
+      "sha256": "ab7e3391c128eba4a74f0eb682618ad06d049ad9b55cf30497a6c8b600673290"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections/content-0011.md": {
+      "sha256": "11b4b53e7ca37cda71b9916b7fc0f0a331e09aa27908f4f16bd24b563850ae25"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/profiles/arc42/sections/content-0012.md": {
+      "sha256": "0648554b2eeeb2aa43c8dff2db53b30af1283eddccf6c842a7cc1a67686787f5"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/source-state.json": {
+      "sha256": "0c76df769ce9963d8165f1fb76d5fe113c45acff93291136d71a51ca74a7f614"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/arch/archledger/storage.yaml": {
+      "sha256": "694d4fb7e06d06758097939f11c33c0a49d6a03f5766627fd778ff105e5a3f8e"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/.ledger-project.toml": {
+      "sha256": "a979660adab08562d7ed3fc82e9849c51f063cbbce17c183e9bb6ef78e3641f3"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/config.toml": {
+      "sha256": "e0e34c4d36ffb06919392461b04446dbfa871aaf3702859dc64a24214f751254"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/.ledger-project.toml": {
+      "sha256": "ba46b371bf514ff90249c34e8efdddf16db7ad89fb249659787ec2909734ce43"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections/content-0001.md": {
+      "sha256": "aff1d1aabd4228195229a110c253c00dd46f94dadf6197ed0f393f7ec0140e61"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections/content-0002.md": {
+      "sha256": "9b806b273a158c56631d2ce6dd0f189b0c71fb8cb217bf51e3f23c5e6a51f2f0"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections/content-0003.md": {
+      "sha256": "03bcdeb473100e052c7d0a4f2da031dd48c0353879334456dcb636f3fefcc469"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections/content-0004.md": {
+      "sha256": "d3090aed7b8b11622020750cb4b9dac26f1f19e1ba6e79a009183223ac64b35d"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections/content-0005.md": {
+      "sha256": "197e278a613056f9cbe7299fa4d8209d08db4e8e49b53dadc4b29dabe346afe8"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections/content-0006.md": {
+      "sha256": "26e84d9aa35288809f90fc44d3cb92acb8ff4d503d55bc8fae29f4bad5137b3a"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections/content-0007.md": {
+      "sha256": "8614b5e92a3232d2e01165be37dc04a7f7eb32c5584308c90a56cd754eef5244"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections/content-0008.md": {
+      "sha256": "2f57c1de6f686bbc2c5ce7fabb3f0baec461c7b8024bd7f651215aa935514a77"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections/content-0009.md": {
+      "sha256": "95975bdd90f0e88efc72b289aba26af0a5d2cfe47a5fcccd4931f34008bf7316"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections/content-0010.md": {
+      "sha256": "93d8beb92189e4cf723a9c9ba81f8e91550b9491111d93b7d70d579fc32a779e"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections/content-0011.md": {
+      "sha256": "da6713f52850dba0123084b1b2ab30716c095be30e08ef7ce88b1e3e90bee608"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/profiles/arc42/sections/content-0012.md": {
+      "sha256": "ae3de54423eb3e48bf358f05508842f88d947a1940d64d765cc22e0c2e86c71f"
+    },
+    ".ledgermigrate/backups/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6/.ledger/archledger/data/storage.yaml": {
+      "sha256": "fe3f09384e7384b8efd81a5edb00ecb2a8a27aad47f2fa7c12af830edb5c0bd8"
+    },
+    ".ledgermigrate/providers/archledger/d76d0503924cc4c80ae50b3176a9d0fa1114663529a58aba47c3b76c2d4186d6.json": {
+      "sha256": "b215a0645eaca445043e9b633bae8a10cd80d0a28f4bbcaa9bbcd6cc895f807b"
+    },
+    ".ledgermigrate/receipts/f0d3e132-b364-4e9d-8f38-d2704755d0d0.toml": {
+      "sha256": "a5e1581f3bd6f619131939c3146cabfdbd3abd6dd980464ce93c65ba972b22ba"
+    },
+    ".pre-commit-config.yaml": {
+      "sha256": "79d5b29e1cb4127ac6c747e0ab0c9e81d22d50ba2ad8adfa8ca7725bb2500c20"
+    },
+    ".readthedocs.yaml": {
+      "sha256": "da28d5b8d562fdb135b048a945b344a2a99ad9132754dc0aa5e3125f04c09e71"
+    },
+    "CONTRIBUTING.md": {
+      "sha256": "b5f7305a2b46de5cf4d32441745ea0dcea52d5e4bf87db860ddbbfe8659d1631"
+    },
+    "LEDGERMIGRATE_ARCHLEDGER_JOURNAL_RECOVERY_PROPOSAL.md": {
+      "sha256": "4339c6aa978466f1078cbb988980640166d58d8b92df2123ea35151eee47178a"
+    },
+    "README.md": {
+      "sha256": "c9f16fbaa3d60453abc6de4809ad4677b6177a2fc97e410a70ac9c63c8c21dc6"
+    },
+    "docs/api.md": {
+      "sha256": "59e965d43299aacbebcfc5835dc02cb1878036a0ed94d8f5017bdfba8d8c5ab5"
+    },
+    "docs/changelog.md": {
+      "sha256": "bd117d45eac1a09401b388479e86571ba9017caca69a0b6ee0b332404c527b8c"
+    },
+    "docs/conf.py": {
+      "sha256": "e2fb52287aedf6aa9ff23453ce023edacfacbff7d0015a1607d8d5e5f5003d09"
+    },
+    "docs/index.md": {
+      "sha256": "cb3bec6bb103d91b3248d277895ab26b2e8a4b1aade87d0507356df6e39991d8"
+    },
+    "docs/references.md": {
+      "sha256": "10b365c067361ba4f619d18e5d070f4398d5ab0619cb3ea1534c9226eccf7cbc"
+    },
+    "docs/release.md": {
+      "sha256": "d63d53ce74476c11ce89a9363ef54f6ebf89f70d32a60a9bdccb0e1a50ddf52f"
+    },
+    "docs/storage.md": {
+      "sha256": "26c625d8e0ca7d65c3a88b8fd3877657e4d5c392d73d07853db2039015c27350"
+    },
+    "examples/frontmatter.py": {
+      "sha256": "56e764825d000d72a76f51ab7c22eac4e64519217c4864b6175dfa12c49ea7bf"
+    },
+    "examples/refs.py": {
+      "sha256": "c0b5173d2c8015895689e95fdbc57c1c31639b17ba99ffdc557ba040f265130b"
+    },
+    "examples/storage.py": {
+      "sha256": "6d5a44f275375e1e141cc3f36a47b4e2574749e843bcf316e7378eab3c91bfe0"
+    },
+    "examples/uuid_ids.py": {
+      "sha256": "1bc493d656f55d533d43064ea0cc232ffcab2ffe52fc0ee221d5241c4bb315e4"
+    },
+    "ledgercore/__init__.py": {
+      "sha256": "987c11bdde156c7bc1ddfe108f686baca86c640abd99ec3fdf0ebc5f7d59164f"
+    },
+    "ledgercore/atomic.py": {
+      "sha256": "c026911a135bc93eadfd878c5804f7222ee78bf03cf7b6e4efbdfb3698f608f5"
+    },
+    "ledgercore/cli/__init__.py": {
+      "sha256": "bbcecd386e4960234bd1bfe52d42f3ad2b479882baf5ec97a9cf0c90de83d920"
+    },
+    "ledgercore/cli/deprecation.py": {
+      "sha256": "5a19ae0550c20b129fd9364cf00217086f831e01411074663846ce172fb405ae"
+    },
+    "ledgercore/cli/envelope.py": {
+      "sha256": "dde2e92642bc6166d897c7b1d5c3daacc92fa30f582662726d8b5d92e25f4174"
+    },
+    "ledgercore/cli/errors.py": {
+      "sha256": "940d08097b76378c78d9624013d336d71968dbdd266d9ec6c6cc6bb4412db861"
+    },
+    "ledgercore/cli/inventory.py": {
+      "sha256": "e206d6213b6cd8fab12a7d345acf4ce3a6e83847a2490e66feb2cd58033d6b29"
+    },
+    "ledgercore/cli/migrate.py": {
+      "sha256": "637922b6992fb105936800f3d16d6a012695576521c2c2c3333830690a5b379a"
+    },
+    "ledgercore/cli/model.py": {
+      "sha256": "4f2cc20da099a3c75d990b08bab3d62b93c94a55d3a03f505c2febfb5697fcea"
+    },
+    "ledgercore/cli/storage.py": {
+      "sha256": "8cd410386fc39b0eb2a06673b97825539e9b4920f3cfb020edcbecb76c741c2e"
+    },
+    "ledgercore/config.py": {
+      "sha256": "43ce1bb3ca0c08c0d0c9f3755c6ee0bc41e5a83f14a515f1c38d42038b767167"
+    },
+    "ledgercore/errors.py": {
+      "sha256": "88d9307080e63564eded89e5702e022ab957202e3fefe57ce82c5b662ebc24d1"
+    },
+    "ledgercore/frontmatter.py": {
+      "sha256": "83d0f18fe28988e2b06b470da960d88b56beda66c304a85ac7e6f356606f9ba3"
+    },
+    "ledgercore/hashing.py": {
+      "sha256": "3a0c2cda0a3cf4dd1b7ecb0ea572597bfcb7229f2f66dff150bd614ad3667857"
+    },
+    "ledgercore/ids.py": {
+      "sha256": "d6a7aa4ca302004d2b778d4b11feaffa5073de67279de03a39376d22405586d7"
+    },
+    "ledgercore/io.py": {
+      "sha256": "49b6d3a03def98dcf6f6f08d7fe82c2a0c16fe21794ab152b87422619889b333"
+    },
+    "ledgercore/jsonio.py": {
+      "sha256": "d1621e2af88863871d449263609eb8d3cfbf2dc005f1026e5b809a3a0784d314"
+    },
+    "ledgercore/jsonl.py": {
+      "sha256": "a326e2e1a029220c9cb57843cbe545e1582fbcaf8d2aa6e561d90777cf2f78a3"
+    },
+    "ledgercore/layout.py": {
+      "sha256": "2360ba960491412f55979dc03e97af1e63a5326f6a6c9206ea715f2ef7671437"
+    },
+    "ledgercore/manifest.py": {
+      "sha256": "d0622aa41119ba24e849cf774f034c99c1e7645d5dd3f63b78e2fbc12051b63e"
+    },
+    "ledgercore/migration.py": {
+      "sha256": "bd0e9c8f164d85c2c956a8ba814591511c73555ec17e6ba6158aa1c4fdc42864"
+    },
+    "ledgercore/overrides.py": {
+      "sha256": "fdb051d2e0d4a3428eb2c38954dfd8c00aed01cd63af6b6407a8ec7ce76397f2"
+    },
+    "ledgercore/path_text.py": {
+      "sha256": "f57b4888b415b9d1a246fcc3ebcc6e545a2b0878e2c77cda86300fc773c37967"
+    },
+    "ledgercore/paths.py": {
+      "sha256": "720b9e7a72a3d6d3deb5805302f9a478d02e8b96405efe6ceecf05ff515b185d"
+    },
+    "ledgercore/refs.py": {
+      "sha256": "430efe270e4dec268e14e4bb158be67873f1e5bb1ca5402b7b96ae3358d3bbe4"
+    },
+    "ledgercore/storage_binding.py": {
+      "sha256": "c48573d35e5009d66bc33836d8a9a073d4444f7824ef8eb80a2c8ab7b63c75ec"
+    },
+    "ledgercore/storage_paths.py": {
+      "sha256": "eb1854252e3955ceea313ab9cc170b8194e321e5e6459ba90c1d8ad9e2ab8a05"
+    },
+    "ledgercore/time.py": {
+      "sha256": "eadec2deda40339b5ede2d3086bce4f3ba617a5868f32411cc42347e4c7f12be"
+    },
+    "ledgercore/tomlio.py": {
+      "sha256": "c35bfb5bf9f15e9edf6823168f5507e71844fd6510e63b0d33f809928f0d65f6"
+    },
+    "ledgercore/uuids.py": {
+      "sha256": "5500c5fe37bd888e5c342d3bed821eebc05176a0904cbc1cfd6996400532572a"
+    },
+    "ledgercore/yamlio.py": {
+      "sha256": "84943e2a92c33526b01a38e1ed267216f09171c344f011002b348e48c9a9ba5c"
+    },
+    "ledgercore_python311_modernization_review.md": {
+      "sha256": "d1b009add1f5e3dbc712d9c603331bf2161c6e35544cc922d76d171ce9e6d533"
+    },
+    "ledgermigrate_change_proposal.md": {
+      "sha256": "4db7348bbbf515404ee3aa527d8f10fe132cd94d47239f9bdae5184ec466ecc5"
+    },
+    "pyproject.toml": {
+      "sha256": "a9f696b2b2e4526d726cb8fd4035c52cfabc83c77fe33d035c2b2b7354e15fce"
+    },
+    "scripts/smoke_wheel.py": {
+      "sha256": "daf98e2f56fa8ef1dffbe75c396483af9f10c89f288cd5056c521080babc2c54"
+    },
+    "tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests/test_atomic.py": {
+      "sha256": "bc7465a614f47f18c5683f102d562e3c760c516dd4041b39cc651585144bfe1b"
+    },
+    "tests/test_config.py": {
+      "sha256": "5675fed8fe08a65454c665d5e6a4751e9ce8137a253876feb4c3aae63a05710a"
+    },
+    "tests/test_errors.py": {
+      "sha256": "cad27d03dbc811df4058fe70a4553015d0eab23e358091fb8e43a623afdfb988"
+    },
+    "tests/test_frontmatter.py": {
+      "sha256": "ccaa561562f62c023b49cdc6593c2f31f8fa94e0a5a70c543da082da7c631c4d"
+    },
+    "tests/test_hashing.py": {
+      "sha256": "b467713a11b7afd82d827707fcb8f55aaf25866189d703c88bb1dfcb7096bb7f"
+    },
+    "tests/test_ids.py": {
+      "sha256": "36784afcaebc142444f6d002fc1d4d811bc51ef19a89a8b300f239bdb7f33fc7"
+    },
+    "tests/test_init_facade.py": {
+      "sha256": "26d9a7b6889fe8818711c2563ef49b20c6620d1a3ee9b80bf5a6438f5ca53adc"
+    },
+    "tests/test_io.py": {
+      "sha256": "3e9eb599b8a769ce896f2e8ca663a6a8f98981be4890b89a850ea8f73094cecf"
+    },
+    "tests/test_jsonio.py": {
+      "sha256": "e94a1d9f5da2b1ee96d1720f56b42576d3e078012405e2fa562a97efe5dd478c"
+    },
+    "tests/test_jsonl.py": {
+      "sha256": "8e317c553f79659edb18b89a3f768097feb98b3d5a2d856ed8c2a221292a03ee"
+    },
+    "tests/test_layout.py": {
+      "sha256": "0729510c6b419d1de1c3a9f81389ea4e31d02a184a41c5e844fae847fb3db89a"
+    },
+    "tests/test_manifest_v3.py": {
+      "sha256": "eb5a38862b8f9ed7d3105065a9e3fdbb172efeeaa37cc69eeab93f90b368f002"
+    },
+    "tests/test_migration.py": {
+      "sha256": "77356b47fdebb55ffb709e2cf4965fc0d882edd31f16761fd72eb5d3805822df"
+    },
+    "tests/test_migration_cli.py": {
+      "sha256": "c3546e30fee1871977dab26c65c30c61469d4bf0c7d67d73758a3173057f42b7"
+    },
+    "tests/test_migration_fingerprints.py": {
+      "sha256": "02699f7a1b3d1142ddcd6494c7fe5a4900533a108181e8b6036fed1ffe3aa508"
+    },
+    "tests/test_migration_recovery.py": {
+      "sha256": "5594a4ee7b429383f9a6c4d0440c8f543b1c1e92942bb49ef26250210e3c28a4"
+    },
+    "tests/test_overrides.py": {
+      "sha256": "40a92fe6f995ca94c1ee9f3aa0fd09d39a8e10272ab0c9f207409b7b50b61364"
+    },
+    "tests/test_path_text.py": {
+      "sha256": "e46d2a6f4734cf23e5b70e9c211c21d8d8e320e7144e2e9eacc530c3ccf2a55a"
+    },
+    "tests/test_paths.py": {
+      "sha256": "223ab5998952a6edd27127f3d42963b059d6449ff510e0bcef6fd533153a4a88"
+    },
+    "tests/test_refs.py": {
+      "sha256": "cbf15ede1e8c480e3039b22bbc970180ce5da1fefc10473c77a275da1995c0b6"
+    },
+    "tests/test_smoke_wheel_source.py": {
+      "sha256": "e4e71fa462d002e425265a553b4ef7ad2eca16000116a8ba71554e66edb27f21"
+    },
+    "tests/test_storage_binding.py": {
+      "sha256": "0b22bfac3eb86b6ddcd8f3714f193db566218748ee62c751e5adf76b513eba94"
+    },
+    "tests/test_storage_paths.py": {
+      "sha256": "5426ba7205e96af4f19acbef793fe6da949038d8bf4f3ba00637e601ea1011ca"
+    },
+    "tests/test_time.py": {
+      "sha256": "c63ef77bdd374132fe094ec6a6e810604e7025c4b9e8e1fad580b2ae281dbfc3"
+    },
+    "tests/test_tomlio.py": {
+      "sha256": "bb87005642cf6bd06afb5832ffd8a611b49c7706de5ed6b8d00db288b61c9aa4"
+    },
+    "tests/test_uuids.py": {
+      "sha256": "2bd0c9b354727d9f492d90136e1113a5958f96616683e28ee5eaccb375dbad31"
+    },
+    "tests/test_version.py": {
+      "sha256": "9375588cd80e9b9d380afa18a3b246ded5e0f3e78a0f60c00b7f1afeca448ef8"
+    },
+    "tests/test_yamlio.py": {
+      "sha256": "8ca58c8a6aefeeb94e5ac159c4e1cff77782ba2953c51dd573b8d36742c9e807"
+    }
+  },
+  "project_name": "ledgercore",
+  "project_uuid": "1d41c550-f0e8-4d08-89ac-a2f7cc4f9c7c",
+  "reason": "post Python 3.11 architecture record update",
+  "scanner": {
+    "exclude": [
+      ".git/**",
+      ".venv/**",
+      "**/__pycache__/**",
+      ".mypy_cache/**",
+      ".pytest_cache/**",
+      ".ruff_cache/**",
+      "dist/**",
+      "build/**",
+      ".ledger/**"
+    ],
+    "hash_algorithm": "sha256",
+    "hash_content": "utf8-surrogateescape-lf-normalized",
+    "include": [
+      "**/*.py",
+      "**/*.toml",
+      "**/*.md",
+      "**/*.yaml",
+      "**/*.yml",
+      "**/*.json"
+    ],
+    "max_file_bytes": 1000000,
+    "mode": "auto",
+    "used": "git"
+  },
+  "schema": "archledger.source-state.v3",
+  "version": 2
+}

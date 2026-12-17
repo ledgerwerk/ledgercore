@@ -52,9 +52,10 @@ pip install ledgercore
 
 Requirements:
 
-- Python 3.10+
+- Python 3.11+
 - PyYAML
 - platformdirs
+- tomlkit
 - uuid6 (used by the UUIDv7 facade)
 
 ## Quick start
@@ -473,10 +474,10 @@ python -m sphinx -W -b html docs docs/_build/html
 Versions are derived from VCS tags; there is no static version in
 `pyproject.toml` to update.
 
-1. Update `CHANGELOG.md` and create or sign the target tag, such as `v0.4.0`.
+1. Record release notes in Releaseledger and run `releaseledger changelog build --all` to regenerate `docs/changelog.md`. Add `--unreleased-version VERSION` when a reviewed planned release should appear under `Unreleased`. Do not edit generated Markdown directly. Create or sign the target tag, such as `v0.4.0`.
 2. Run the test, coverage, lint, formatting, typing, example, and docs gates in
    [`docs/release.md`](docs/release.md).
-3. Run `python -m build` and `python -m twine check dist/*`.
+3. Build and validate the distribution with `python -m build` and `python -m twine check dist/*`. The `release` extra provides both tools.
 4. Verify the wheel and sdist contain `LICENSE` and generated `_version.py`.
 5. Smoke-test the built wheel in a clean virtualenv.
 

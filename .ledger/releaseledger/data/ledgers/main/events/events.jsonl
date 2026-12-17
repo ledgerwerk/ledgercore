@@ -84,3 +84,5 @@
 {"data":{"added_source_refs":["git:99cb9445acd6c0f8b9c1f230b88eeda87504c6c9","git:339d96e3e239caedc198f02fb01c7f2e1dc107ad"],"fields":["paths","source_refs"],"removed_source_refs":[],"source_refs_mode":"merge"},"entry_id":"entry-0001","event":"entry.updated","event_id":"event-0084","record_revisions":{"entry:0.6.2/entry-0001":4},"release_version":"0.6.2","schema_version":2}
 {"data":{"kind":"fixed","status":"accepted"},"entry_id":"entry-0002","event":"entry.added","event_id":"event-0085","record_revisions":{"entry:0.6.2/entry-0002":1,"release:0.6.2":6},"release_version":"0.6.2","schema_version":2}
 {"data":{"updated_rows":3},"event":"audit.updated","event_id":"event-0086","record_revisions":{"commit_audit_sheet":2},"release_version":"0.6.2","schema_version":2}
+{"data":{"fields":["previous_version"]},"event":"release.updated","event_id":"event-0087","record_revisions":{"release:0.5.0":6},"release_version":"0.5.0","schema_version":2}
+{"data":{"fields":["previous_version"]},"event":"release.updated","event_id":"event-0088","record_revisions":{"release:0.6.0":4},"release_version":"0.6.0","schema_version":2}

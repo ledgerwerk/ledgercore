@@ -3,12 +3,13 @@ schema_version: 2
 object_type: release
 versioning:
   schema_version: 1
-  revision: 5
+  revision: 6
 version: 0.5.0
 status: released
+history_state: curated
 title: Release 0.5.0
 released_at: "2026-07-17"
-previous_version: 0.4.0
+previous_version: 0.2.1
 cancel_reason: null
 superseded_by: null
 changelog_file: null

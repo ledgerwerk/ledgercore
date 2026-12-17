@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Literal
 
 Timespec = Literal[
@@ -24,10 +24,10 @@ def utc_now_iso(
 ) -> str:
     """Return a normalized UTC timestamp in ISO-8601 format."""
     if now is None:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
     elif now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
-    normalized = now.astimezone(timezone.utc)
+    normalized = now.astimezone(UTC)
     rendered = normalized.isoformat(timespec=timespec)
     if timezone_style == "z":
         return rendered.removesuffix("+00:00") + "Z"

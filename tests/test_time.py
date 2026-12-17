@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
@@ -23,7 +23,7 @@ class TestUtcNowIso:
         assert "." not in result
 
     def test_injected_now(self) -> None:
-        injected = datetime(2025, 3, 15, 10, 30, 45, tzinfo=timezone.utc)
+        injected = datetime(2025, 3, 15, 10, 30, 45, tzinfo=UTC)
         result = utc_now_iso(now=injected)
         assert result == "2025-03-15T10:30:45Z"
 
@@ -34,7 +34,7 @@ class TestUtcNowIso:
         assert result == "2025-06-01T12:00:00Z"
 
     def test_offset_microseconds(self) -> None:
-        now = datetime(2026, 1, 2, 3, 4, 5, 123456, tzinfo=timezone.utc)
+        now = datetime(2026, 1, 2, 3, 4, 5, 123456, tzinfo=UTC)
         assert (
             utc_now_iso(
                 now=now,

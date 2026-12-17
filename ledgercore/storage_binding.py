@@ -9,9 +9,10 @@ from types import SimpleNamespace
 from typing import Any, Literal, cast
 
 from tomlkit import dumps, parse, table
+from tomlkit.exceptions import ParseError
 
 from ledgercore.atomic import atomic_write_text
-from ledgercore.errors import StorageBindingError
+from ledgercore.errors import AtomicWriteError, StorageBindingError
 
 BindingStorage = Literal["project", "external", "user-data", "cache"]
 
@@ -130,18 +131,11 @@ def read_storage_binding(path: Path) -> StorageBinding:
         )
     try:
         document = parse(marker.read_text(encoding="utf-8"))
-    except Exception as exc:
+    except (OSError, UnicodeDecodeError, ParseError) as exc:
         raise StorageBindingError(
             f"unable to read storage binding marker {marker}: {exc}"
         ) from exc
-    try:
-        return _parse_binding(document, marker)
-    except StorageBindingError:
-        raise
-    except Exception as exc:
-        raise StorageBindingError(
-            f"invalid storage binding marker {marker}: {exc}"
-        ) from exc
+    return _parse_binding(document, marker)
 
 
 def write_storage_binding(path: Path, binding: StorageBinding) -> None:
@@ -155,7 +149,7 @@ def write_storage_binding(path: Path, binding: StorageBinding) -> None:
         text += "\n"
     try:
         atomic_write_text(marker, text)
-    except Exception as exc:
+    except (AtomicWriteError, OSError) as exc:
         raise StorageBindingError(
             f"unable to write storage binding marker {marker}: {exc}"
         ) from exc
@@ -184,7 +178,12 @@ def _validate_directory(path: Path, *, require_empty: bool) -> None:
         raise StorageBindingError(f"storage path {path} is not a directory")
     if require_empty and path.exists() and any(path.iterdir()):
         raise StorageBindingError(f"storage directory {path} is non-empty and unbound")
-    path.mkdir(parents=True, exist_ok=True)
+    try:
+        path.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise StorageBindingError(
+            f"unable to create storage directory {path}: {exc}"
+        ) from exc
 
 
 def initialize_storage_binding(
@@ -371,19 +370,17 @@ def validate_external_store(root: Path, *, allow_legacy: bool = True) -> Path:
         )
     try:
         document = parse(marker.read_text(encoding="utf-8"))
-        if (
-            document.get("schema_version") != 1
-            or document.get("kind") != "ledgerwerk-store"
-        ):
-            raise StorageBindingError(
-                f"external store marker {marker} has invalid identity"
-            )
-    except StorageBindingError:
-        raise
-    except Exception as exc:
+    except (OSError, UnicodeDecodeError, ParseError) as exc:
         raise StorageBindingError(
             f"unable to read external store marker {marker}: {exc}"
         ) from exc
+    if (
+        document.get("schema_version") != 1
+        or document.get("kind") != "ledgerwerk-store"
+    ):
+        raise StorageBindingError(
+            f"external store marker {marker} has invalid identity"
+        )
     return marker
 
 

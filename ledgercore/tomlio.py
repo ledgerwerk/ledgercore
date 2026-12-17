@@ -7,11 +7,12 @@ from pathlib import Path
 from typing import Any
 
 from tomlkit import dumps, parse, table
+from tomlkit.exceptions import ParseError
 from tomlkit.items import AbstractTable
 
 from ledgercore.atomic import atomic_write_text
 from ledgercore.config import locate_ledger_project
-from ledgercore.errors import LedgerConfigError, TomlConfigError
+from ledgercore.errors import AtomicWriteError, TomlConfigError
 from ledgercore.layout import parse_ledger_project_manifest
 from ledgercore.manifest import (
     LedgerLocalOverrides,
@@ -31,7 +32,7 @@ from ledgercore.overrides import (
 def _read_document(path: Path) -> Any:
     try:
         return parse(path.read_text(encoding="utf-8"))
-    except Exception as exc:
+    except (OSError, UnicodeDecodeError, ParseError) as exc:
         raise TomlConfigError(
             f"Unable to read TOML configuration {path}: {exc}"
         ) from exc
@@ -45,18 +46,20 @@ def _as_plain(value: Any) -> Any:
     return value
 
 
+def _document_mapping(value: Any, *, context: str) -> Mapping[str, Any]:
+    if not isinstance(value, Mapping):
+        error = TypeError("TOML document root must be a table")
+        raise TomlConfigError(f"{context}: {error}") from error
+    return value
+
+
 def read_ledger_manifest(path: Path) -> Any:
     """Read and parse a Ledger project manifest from TOML."""
     document = _read_document(path)
-    try:
-        plain = _as_plain(document)
-        return parse_ledger_project_manifest(plain)
-    except TomlConfigError:
-        raise
-    except LedgerConfigError:
-        raise
-    except Exception as exc:
-        raise TomlConfigError(f"Invalid Ledger manifest {path}: {exc}") from exc
+    plain = _document_mapping(
+        _as_plain(document), context=f"Invalid Ledger manifest {path}"
+    )
+    return parse_ledger_project_manifest(plain)
 
 
 def _manifest_document(manifest: LedgerProjectManifest) -> Any:
@@ -106,7 +109,7 @@ def _load_or_create_document(
     if preserve_comments and path.is_file():
         try:
             existing = parse(path.read_text(encoding="utf-8"))
-        except Exception as exc:
+        except (OSError, UnicodeDecodeError, ParseError) as exc:
             raise TomlConfigError(
                 f"Unable to read TOML configuration {path}: {exc}"
             ) from exc
@@ -121,9 +124,7 @@ def _write_document(path: Path, document: Any) -> None:
         text += "\n"
     try:
         atomic_write_text(path, text)
-    except Exception as exc:
-        if isinstance(exc, TomlConfigError):
-            raise
+    except (AtomicWriteError, OSError) as exc:
         raise TomlConfigError(
             f"Unable to write TOML configuration {path}: {exc}"
         ) from exc
@@ -149,14 +150,10 @@ def read_ledger_local_config(
 ) -> LedgerLocalOverrides:
     """Read a schema-3 local overlay against an existing manifest."""
     document = _read_document(path)
-    try:
-        return parse_ledger_local_overrides_v3(_as_plain(document), base=base)
-    except LedgerConfigError:
-        raise
-    except Exception as exc:
-        raise TomlConfigError(
-            f"Invalid local Ledger configuration {path}: {exc}"
-        ) from exc
+    plain = _document_mapping(
+        _as_plain(document), context=f"Invalid local Ledger configuration {path}"
+    )
+    return parse_ledger_local_overrides_v3(plain, base=base)
 
 
 def _overrides_document(overrides: LedgerLocalOverrides) -> Any:

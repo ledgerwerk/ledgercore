@@ -74,6 +74,8 @@ class CommandInventory:
             if entry.path in by_path:
                 raise ValueError(f"Duplicate canonical path: {entry.path}")
             by_path[entry.path] = entry
+            if entry.path in alias_to_canonical:
+                raise ValueError(f"Alias shadows canonical path: {entry.path}")
             for alias in entry.aliases:
                 if alias in by_path:
                     raise ValueError(f"Alias shadows canonical path: {alias}")

@@ -13,7 +13,7 @@ numeric IDs, and cross-ledger references.
 pip install ledgercore
 ```
 
-Requirements: Python 3.10+, PyYAML.
+Requirements: Python 3.11+. Runtime dependencies: PyYAML, platformdirs, tomlkit, and uuid6.
 
 ## Quick start
 

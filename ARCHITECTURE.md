@@ -1,7 +1,7 @@
 ---
 title: "Architecture Documentation"
 version: 7
-generator: "archledger 0.3.2"
+generator: "archledger 0.4.1.dev3+gebfeff07e"
 arc42_template_version: "9.0-EN"
 ---
 
@@ -32,24 +32,22 @@ The library is embedded by a downstream Python application. It has no CLI, serve
 2. Produce deterministic, human-readable JSON, JSONL, YAML, and YAML-front-matter files.
 3. Validate untrusted relative path strings before resolving them under a trusted base.
 4. Provide canonical local and cross-ledger numeric identifiers.
-5. Provide additive UUIDv7 identifiers and references for independently generated resources.
-6. Discover canonical Ledger-family manifests and resolve the deterministic schema-3 storage model without writing during ordinary resolution.
-7. Own typed TOML configuration, storage binding markers, and explicit migration planning and execution behind a framework-neutral API.
-8. Keep domain schemas, locking, synchronization, and user interfaces in downstream applications.
+5. Discover canonical Ledger-family manifests and resolve the deterministic schema-3 storage model without writing during ordinary resolution.
+6. Own typed TOML configuration, storage binding markers, and explicit migration planning and execution behind a framework-neutral API.
+7. Keep domain schemas, locking, synchronization, and user interfaces in downstream applications.
 
 ## Quality priorities
 
 1. **Correctness and data integrity:** invalid shapes and unsafe paths fail explicitly; atomic writers avoid partial replacement.
 2. **Predictability:** canonical formatting, sorted iteration, explicit policies, and stable exception categories.
-3. **Portability:** Python 3.10+, UTF-8 text, `pathlib`, `platformdirs`, and standard filesystem operations.
-4. **Maintainability:** one-purpose modules, strict type checking, broad unit tests, and a small reviewed dependency surface.
+3. **Portability:** Python 3.11+, UTF-8 text, `pathlib`, `platformdirs`, and standard filesystem operations.
+4. **Maintainability:** one-purpose modules, strict typing, broad unit tests, and a small reviewed dependency surface.
 5. **Performance:** repository-scale files; whole-file processing is favored over streaming complexity.
 
 ## Non-goals
 
 - Domain-specific schemas or workflow rules
-- Shared numeric ID allocation across concurrent processes
-- Global causal ordering or monotonicity for UUIDv7 values
+- Global ID allocation across concurrent processes
 - Transactions spanning multiple files
 - Authentication, authorization, encryption, or secret management
 - Remote storage, synchronization, indexing, querying, or database abstraction
@@ -74,7 +72,7 @@ The library is embedded by a downstream Python application. It has no CLI, serve
 
 | Constraint                    | Architectural consequence                                                                                |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Python 3.10 or newer          | Modern annotations, dataclasses, literals, and `pathlib` are available                                   |
+| Python 3.11 or newer          | Modern annotations, dataclasses, literals, and `pathlib` are available                                   |
 | Reviewed runtime dependencies | PyYAML handles YAML safely, `platformdirs` provides OS roots, and `tomlkit` round-trips user-edited TOML |
 | Typed package (`py.typed`)    | Public behavior must remain statically consumable; strict mypy is the target                             |
 | Local filesystem abstraction  | Atomicity, layout resolution, and durability depend on host filesystem and OS semantics                  |
@@ -145,7 +143,7 @@ Local filesystem
 - Canonical Ledger-family project discovery, schema parsing, and typed layout resolution
 - Deterministic project, external, user-data, cache, and tool-config paths
 - TOML ownership, binding marker validation, migration planning, execution, and journals
-- Numeric and UUIDv7 ID and cross-ledger reference parsing/formatting
+- Numeric ID and cross-ledger reference parsing/formatting
 - SHA-256 fingerprints and UTC timestamp formatting
 - Package-specific exception taxonomy
 
@@ -158,7 +156,7 @@ Local filesystem
 - UI, observability, configuration parsing, Git synchronization, and network access
 - Choice of ledger codes, kinds, and relation semantics
 
-The downstream application owns all persisted data. `ledgercore` keeps no catalog or process-global state and performs no writes during layout discovery or resolution. UUIDv7 generation is a stateless facade over uuid6, apart from its process-local thread-safety lock.
+The downstream application owns all persisted data. `ledgercore` keeps no catalog or process-global state and performs no writes during layout discovery or resolution.
 
 ## Business Context
 
@@ -180,7 +178,6 @@ The architecture remains a stateless utility library organized by technical conc
 6. **Immutable value objects.** Parsed IDs, references, fingerprints, config locations, layouts, and JSONL results use frozen dataclasses.
 7. **Layered errors.** Modules wrap low-level parse and I/O failures in package-specific errors and preserve causes.
 8. **No retained state.** Calls depend only on arguments, filesystem state, environment, platform conventions, and clock.
-9. **Additive identity families.** Numeric identifiers remain compatible while UUIDv7 identifiers provide distributed uniqueness and useful creation-time ordering without a shared counter.
 
 ## Decomposition rationale
 
@@ -204,10 +201,10 @@ The architecture remains a stateless utility library organized by technical conc
 ledgercore
 ├── storage foundation: errors, atomic, io
 ├── structured documents: jsonio, jsonl, yamlio, frontmatter, tomlio
-├── identity and references: ids, refs, uuids
+├── identity and references: ids, refs
 ├── path handling: paths, path_text, config
 ├── project layout: manifest, overrides, storage_paths, storage_binding, layout, migration
-├── derived values: hashing, time, uuids
+├── derived values: hashing, time
 └── public facade: __init__
 ```
 
@@ -221,8 +218,8 @@ ledgercore
 | `yamlio`          | Mapping-only YAML and deterministic output                              | PyYAML, atomic, errors                                              |
 | `frontmatter`     | YAML front matter and source iteration                                  | PyYAML, atomic, errors                                              |
 | `tomlio`          | Round-trip TOML I/O with comment preservation                           | tomlkit, atomic, errors                                             |
-| `ids`             | Configurable prefixed numeric and UUIDv7 IDs and slugs                  | Standard library, uuids                                             |
-| `refs`            | Numeric and UUIDv7 canonical/local/file resource references             | errors, uuids                                                       |
+| `ids`             | Configurable prefixed numeric IDs and slugs                             | Standard library                                                    |
+| `refs`            | Canonical/local/file/legacy resource references                         | errors                                                              |
 | `paths`           | Strict path validation and confinement                                  | pathlib, errors                                                     |
 | `path_text`       | Human-authored path matching normalization                              | Unicode/regex stdlib                                                |
 | `config`          | Upward config discovery and `ConfigLocator`                             | pathlib, errors                                                     |
@@ -242,7 +239,7 @@ ledgercore
 - Storage formats may delegate writes to `atomic`.
 - Foundational modules (`errors`, `atomic`, `io`) do not depend on higher-level formats.
 - Layout and migration modules depend on lower-level building blocks but not on serialization formats.
-- No module owns mutable singleton state. UUIDv7 generation uses a process-local lock only to serialize the backend.
+- No module owns mutable singleton state.
 
 Names exported from modules and the curated package `__all__` are intended API. Underscore-prefixed helpers are internal. Front matter compatibility aliases are public legacy surfaces.
 
@@ -309,7 +306,7 @@ Valid object rows are retained in order. Invalid JSON and non-object rows become
 # Deployment View
 
 ```text
-Python 3.10+ process
+Python 3.11+ process
 ├── downstream ledger application
 ├── ledgercore package
 ├── PyYAML package
@@ -329,7 +326,7 @@ The package is installed into the same environment as its consumer. It opens onl
 - Development dependencies: pytest, Ruff, mypy, and PyYAML stubs
 - Release tools: build and Twine
 
-Project metadata declares Python 3.10 through 3.13. The code is primarily OS-neutral, but atomic and path behavior follows the host OS and filesystem.
+Project metadata declares Python 3.11 through 3.13. The code is primarily OS-neutral, but atomic and path behavior follows the host OS and filesystem.
 
 ## Operational characteristics
 
@@ -415,7 +412,7 @@ Decision drivers are source-control friendliness, a small reviewed dependency su
 - **Reliability:** atomic visibility, exclusive creation, explicit malformed-data reporting
 - **Safety:** safe YAML, path confinement, no implicit network or command execution
 - **Maintainability:** narrow modules, typed APIs, shared errors, deterministic tests
-- **Compatibility:** Python 3.10+, canonical output, supported legacy inputs, UTF-8
+- **Compatibility:** Python 3.11+, canonical output, supported legacy inputs, UTF-8
 - **Performance:** low overhead for repository-scale files and explicit fsync tradeoff
 
 | ID   | Scenario                                                            | Expected response                                                                     |

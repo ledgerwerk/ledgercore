@@ -11,16 +11,28 @@ Install build and validation tools:
 
 ```bash
 python -m pip install -e ".[dev,docs,release]"
-# or, equivalently:
-python -m pip install -e ".[dev]" && python -m pip install build twine
+# or, for an existing development and documentation environment:
+python -m pip install -e ".[release]"
 ```
+
+## Changelog
+
+Release notes are managed in the project's Releaseledger store with the separately installed `releaseledger` CLI, not edited directly in the generated Markdown. After updating the appropriate release and entry records, run:
+
+```bash
+releaseledger changelog build --all
+```
+
+For a reviewed planned release that should appear under `## [Unreleased]`, add `--unreleased-version VERSION`.
+
+The command writes to `docs/changelog.md`, as configured in `.ledger/releaseledger/config.toml`.
 
 `ledgercore` uses `hatch-vcs` for versioning. Installing or building the
 project generates a gitignored `ledgercore/_version.py` that exposes
 `ledgercore.__version__`; do not commit that file. Direct source-tree imports
-fall back to `0.0.0+unknown` when that generated module is absent, and a
-matching `ledgercore/_version.pyi` ships with the package so strict mypy
-passes in a pristine source tree.
+fall back to `0.0.0+unknown` when the generated module is absent.
+The checked-in `ledgercore/_version.pyi` declares the generated module's typed API and is included in the wheel.
+Keep it committed. Strict mypy uses it when the generated `_version.py` is absent.
 
 ## Pre-release checklist
 
@@ -67,13 +79,6 @@ passes in a pristine source tree.
 
 ```bash
 python -m build
-```
-
-Builds from a non-git source archive are supported when the intended version
-is provided explicitly. Use a placeholder for repeatable local runs:
-
-```bash
-SETUPTOOLS_SCM_PRETEND_VERSION=X.Y.Z python -m build
 ```
 
 Builds from a non-git source archive are supported when the intended version

@@ -84,9 +84,17 @@ def _project_workspace_manifest_document() -> dict[str, object]:
     }
 
 
+def _parse_legacy_manifest(document: dict[str, object]) -> LedgerProjectManifest:
+    with pytest.warns(
+        DeprecationWarning,
+        match="schema-2 Ledger manifests are deprecated",
+    ):
+        return parse_ledger_project_manifest(document)
+
+
 class TestParseLedgerProjectManifest:
     def test_parses_minimal_valid_manifest(self) -> None:
-        manifest = parse_ledger_project_manifest(
+        manifest = _parse_legacy_manifest(
             {
                 "schema_version": 2,
                 "project": {"uuid": "565C0312-B531-4D07-AA1F-32C796F58DAE"},
@@ -111,7 +119,7 @@ class TestParseLedgerProjectManifest:
         assert isinstance(manifest.ledgers["taskledger"].mounts, MappingProxyType)
 
     def test_parses_full_manifest(self) -> None:
-        manifest = parse_ledger_project_manifest(_manifest_document())
+        manifest = _parse_legacy_manifest(_manifest_document())
 
         registration = manifest.ledgers["taskledger"]
         assert registration.config == ToolConfigDefinition(
@@ -139,11 +147,11 @@ class TestParseLedgerProjectManifest:
         self, document: dict[str, object], message: str
     ) -> None:
         with pytest.raises(LedgerLayoutError, match=message):
-            parse_ledger_project_manifest(document)
+            _parse_legacy_manifest(document)
 
     def test_rejects_unknown_top_level_field(self) -> None:
         with pytest.raises(LedgerLayoutError, match="unsupported field"):
-            parse_ledger_project_manifest(
+            _parse_legacy_manifest(
                 {
                     "schema_version": 2,
                     "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -153,7 +161,7 @@ class TestParseLedgerProjectManifest:
 
     def test_rejects_invalid_project_uuid(self) -> None:
         with pytest.raises(LedgerLayoutError, match="project.uuid"):
-            parse_ledger_project_manifest(
+            _parse_legacy_manifest(
                 {
                     "schema_version": 2,
                     "project": {"uuid": "not-a-uuid"},
@@ -164,7 +172,7 @@ class TestParseLedgerProjectManifest:
         with pytest.raises(
             LedgerLayoutError, match="storage.workspace.default_provider"
         ):
-            parse_ledger_project_manifest(
+            _parse_legacy_manifest(
                 {
                     "schema_version": 2,
                     "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -173,7 +181,7 @@ class TestParseLedgerProjectManifest:
             )
 
         with pytest.raises(LedgerLayoutError, match="storage.cache.namespace"):
-            parse_ledger_project_manifest(
+            _parse_legacy_manifest(
                 {
                     "schema_version": 2,
                     "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -183,7 +191,7 @@ class TestParseLedgerProjectManifest:
 
     def test_rejects_invalid_ledger_and_mount_names(self) -> None:
         with pytest.raises(LedgerLayoutError, match="ledgers key"):
-            parse_ledger_project_manifest(
+            _parse_legacy_manifest(
                 {
                     "schema_version": 2,
                     "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -192,7 +200,7 @@ class TestParseLedgerProjectManifest:
             )
 
         with pytest.raises(LedgerLayoutError, match="mounts key"):
-            parse_ledger_project_manifest(
+            _parse_legacy_manifest(
                 {
                     "schema_version": 2,
                     "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -210,7 +218,7 @@ class TestParseLedgerProjectManifest:
         with pytest.raises(
             LedgerLayoutError, match="location='workspace' is not supported"
         ):
-            parse_ledger_project_manifest(
+            _parse_legacy_manifest(
                 {
                     "schema_version": 2,
                     "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -228,7 +236,7 @@ class TestParseLedgerProjectManifest:
 
     def test_rejects_repository_scope_and_invalid_paths(self) -> None:
         with pytest.raises(LedgerLayoutError, match="repository mounts"):
-            parse_ledger_project_manifest(
+            _parse_legacy_manifest(
                 {
                     "schema_version": 2,
                     "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -247,7 +255,7 @@ class TestParseLedgerProjectManifest:
             )
 
         with pytest.raises(LedgerLayoutError, match="mounts.data.path") as exc_info:
-            parse_ledger_project_manifest(
+            _parse_legacy_manifest(
                 {
                     "schema_version": 2,
                     "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -264,7 +272,7 @@ class TestParseLedgerProjectManifest:
 
     def test_rejects_topology_collisions(self) -> None:
         with pytest.raises(LedgerLayoutError, match="topology collision"):
-            parse_ledger_project_manifest(
+            _parse_legacy_manifest(
                 {
                     "schema_version": 2,
                     "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -283,7 +291,7 @@ class TestParseLedgerProjectManifest:
             )
 
     def test_accepts_same_relative_path_for_project_and_checkout_scopes(self) -> None:
-        manifest = parse_ledger_project_manifest(
+        manifest = _parse_legacy_manifest(
             {
                 "schema_version": 2,
                 "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -428,7 +436,7 @@ class TestResolveLedgerLayout:
         project_root = tmp_path / "project"
         (project_root / ".ledger").mkdir(parents=True)
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(_manifest_document())
+        manifest = _parse_legacy_manifest(_manifest_document())
         roots = PlatformRoots(
             user_data=(tmp_path / "platform-data").resolve(),
             user_cache=(tmp_path / "platform-cache").resolve(),
@@ -483,7 +491,7 @@ class TestResolveLedgerLayout:
         sibling_root.mkdir()
         (sibling_root / ".ledger-store").touch()
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(_project_workspace_manifest_document())
+        manifest = _parse_legacy_manifest(_project_workspace_manifest_document())
         local = parse_ledger_local_config(
             {"storage": {"workspace": {"provider": "sibling-ledger"}}},
             project_root=project_root,
@@ -515,7 +523,7 @@ class TestResolveLedgerLayout:
         (sibling_root / ".ledger-store").touch()
         locator = _canonical_locator(project_root)
         project_uuid = "565c0312-b531-4d07-aa1f-32c796f58dae"
-        manifest = parse_ledger_project_manifest(
+        manifest = _parse_legacy_manifest(
             {
                 "schema_version": 2,
                 "project": {"uuid": project_uuid},
@@ -585,7 +593,7 @@ class TestResolveLedgerLayout:
                 marker.mkdir()
 
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(_project_workspace_manifest_document())
+        manifest = _parse_legacy_manifest(_project_workspace_manifest_document())
         local = LedgerLocalConfig(
             schema_version=1,
             workspace_root=None,
@@ -614,7 +622,7 @@ class TestResolveLedgerLayout:
         sibling_root.mkdir()
         (sibling_root / ".ledger-store").touch()
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(
+        manifest = _parse_legacy_manifest(
             {
                 "schema_version": 2,
                 "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -655,7 +663,7 @@ class TestResolveLedgerLayout:
         project_root = tmp_path / "ledgercore"
         (project_root / ".ledger").mkdir(parents=True)
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(_manifest_document())
+        manifest = _parse_legacy_manifest(_manifest_document())
         local = LedgerLocalConfig(
             schema_version=1,
             workspace_root=None,
@@ -677,7 +685,7 @@ class TestResolveLedgerLayout:
         project_root = tmp_path / "project"
         (project_root / ".ledger").mkdir(parents=True)
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(_manifest_document())
+        manifest = _parse_legacy_manifest(_manifest_document())
         local = LedgerLocalConfig(
             schema_version=1,
             workspace_root=None,
@@ -722,7 +730,7 @@ class TestResolveLedgerLayout:
         project_root = tmp_path / "project"
         (project_root / ".ledger").mkdir(parents=True)
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(_manifest_document())
+        manifest = _parse_legacy_manifest(_manifest_document())
         local = LedgerLocalConfig(
             schema_version=1,
             workspace_root=(tmp_path / "local-workspace").resolve(),
@@ -790,7 +798,7 @@ class TestResolveLedgerLayout:
         project_root = tmp_path / "project"
         (project_root / ".ledger").mkdir(parents=True)
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(_manifest_document())
+        manifest = _parse_legacy_manifest(_manifest_document())
 
         layout = resolve_ledger_layout(
             locator,
@@ -864,7 +872,7 @@ class TestResolveLedgerLayout:
             LedgerLayoutError,
             match="location='workspace' is not supported",
         ):
-            parse_ledger_project_manifest(
+            _parse_legacy_manifest(
                 {
                     "schema_version": 2,
                     "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -884,7 +892,7 @@ class TestResolveLedgerLayout:
 
     def test_rejects_legacy_or_inconsistent_locators(self, tmp_path: Path) -> None:
         project_root = tmp_path / "project"
-        manifest = parse_ledger_project_manifest(_manifest_document())
+        manifest = _parse_legacy_manifest(_manifest_document())
 
         legacy_locator = LedgerProjectLocator(
             project_root=project_root,
@@ -922,7 +930,7 @@ class TestResolveLedgerLayout:
         project_root = tmp_path / "project"
         (project_root / ".ledger").mkdir(parents=True)
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(_manifest_document())
+        manifest = _parse_legacy_manifest(_manifest_document())
 
         with pytest.raises(LedgerLayoutError, match="unknown ledger registration"):
             resolve_ledger_layout(
@@ -953,7 +961,7 @@ class TestResolveLedgerLayout:
         project_root = tmp_path / "project"
         (project_root / ".ledger").mkdir(parents=True)
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(_manifest_document())
+        manifest = _parse_legacy_manifest(_manifest_document())
 
         layout = resolve_ledger_layout(
             locator,
@@ -982,7 +990,7 @@ class TestResolveLedgerLayout:
         project_root = tmp_path / "project"
         (project_root / ".ledger").mkdir(parents=True)
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(
+        manifest = _parse_legacy_manifest(
             {
                 "schema_version": 2,
                 "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -1028,7 +1036,7 @@ class TestResolveLedgerLayout:
         project_root = tmp_path / "project"
         (project_root / ".ledger").mkdir(parents=True)
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(
+        manifest = _parse_legacy_manifest(
             {
                 "schema_version": 2,
                 "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -1063,7 +1071,7 @@ class TestResolveLedgerLayout:
         project_root = tmp_path / "project"
         (project_root / ".ledger").mkdir(parents=True)
         locator = _canonical_locator(project_root)
-        manifest = parse_ledger_project_manifest(
+        manifest = _parse_legacy_manifest(
             {
                 "schema_version": 2,
                 "project": {"uuid": "565c0312-b531-4d07-aa1f-32c796f58dae"},
@@ -1090,3 +1098,19 @@ class TestResolveLedgerLayout:
 
         assert layout.mounts["indexes"].source == "manifest-default"
         assert "project" in layout.mounts["indexes"].path.parts
+
+
+def test_legacy_layout_api_remains_on_public_facade() -> None:
+    import ledgercore
+    import ledgercore._legacy_layout_v2 as compatibility
+    import ledgercore.layout as layout
+
+    assert layout.LedgerProjectManifest is compatibility.LedgerProjectManifest
+    assert layout.LedgerLocalConfig is compatibility.LedgerLocalConfig
+    assert (
+        layout.parse_ledger_project_manifest
+        is compatibility.parse_ledger_project_manifest
+    )
+    assert layout.parse_ledger_local_config is compatibility.parse_ledger_local_config
+    assert layout.resolve_ledger_layout is compatibility.resolve_ledger_layout
+    assert ledgercore.resolve_ledger_layout is layout.resolve_ledger_layout
